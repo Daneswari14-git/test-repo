@@ -1,0 +1,176 @@
+import {test, expect} from '@playwright/test'
+
+//test case1 - page load validation
+test ('test cases execution', async({page})=> {
+
+
+    //navigating to sdetqa url
+    await page.goto('https://sdetqa.vercel.app/autoplay');
+    //validation of Autoplay text
+    await expect (page.getByText('AutoPlay')).toBeVisible()
+})
+
+//test case 2. input fields validation
+
+test ('page load validation', async ({page})=>{
+
+ await page.goto('https://sdetqa.vercel.app/autoplay');
+    //validation of Autoplay text
+    await expect (page.getByText('AutoPlay')).toBeVisible()
+
+    const fullname = page.getByLabel('Full name')
+    const email = page.getByLabel('Email')
+    const phone = page.getByLabel('Phone')
+    const address = page.getByLabel('Address')
+
+    //fullname field should be visible and enabled
+   await expect (fullname).toBeVisible();
+   await expect (fullname).toBeEnabled();
+
+
+    //verify maxlength attribute and it should be 15
+
+ await   expect (fullname).toHaveAttribute('maxlength','15')
+
+    //Enter and verify fullname value
+    await fullname.fill('John Canedy')
+    await expect (fullname).toHaveValue("John Canedy")
+
+    //email field should be visible and accept a value
+     await expect (email).toBeVisible();
+     await email.fill('tester@example.com')
+    await expect (email).toHaveValue('tester@example.com')
+
+    //phone filed should be visible and accpett a value
+     await expect (phone).toBeVisible();
+     await phone.fill('+91 1234567809');
+
+    //address field should be visible and multi line address accept
+     await expect (address).toBeVisible();
+     await address.fill('123 lane \n Near More supper Market \n New Delhi \n India');
+
+})
+
+//test case 3. Radio Button validation
+
+test ('Test case 3. Radio Button Validation', async ({page})=>{
+
+     await page.goto('https://sdetqa.vercel.app/autoplay');
+
+    const maleRadioButton = page.getByRole('radio', {name: 'Male', exact: true})
+    const femaleRadioButton = page.getByRole('radio', {name: 'Female', exact: true});
+
+    
+    //locate both female and male button visibility
+   await expect (maleRadioButton).toBeVisible();
+   await expect (femaleRadioButton).toBeVisible();  
+
+    
+    //select female radio button checked and verify
+    await  femaleRadioButton.check();
+      await  expect (femaleRadioButton).toBeChecked();  
+      await  expect (maleRadioButton).not.toBeChecked();  
+
+ })
+
+ 
+ //test case 4. Check Boxes validation
+
+test ('Test case 4. Check Boxes validation', async ({page})=>{
+
+     await page.goto('https://sdetqa.vercel.app/autoplay'); 
+
+     //select Sunday 
+    const sundayCheckbox = page.getByLabel('Sun')
+  await sundayCheckbox.setChecked(true)
+     await expect (sundayCheckbox).toBeChecked()
+    
+     //select all checkboxes from Mon to Sun
+
+     const allDays = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+
+
+
+     for(const day of allDays)
+     {
+        const checkBox = page.getByLabel(day);
+        await checkBox.check();
+        await expect (checkBox).toBeChecked()
+
+     }
+
+     //uncheck Fri, Sat, Sun and Verify
+
+    
+
+      for(const i of ['Fri','Sat','Sun'])
+     {
+        const checkBox = page.getByLabel(i);
+        await checkBox.uncheck();
+        await expect (checkBox).not.toBeChecked()
+
+     }
+
+
+     //toggle all check boxes means if checked ->unchecked, if unchecked-> checked
+      for(const day of allDays)
+     {
+        const checkBox = page.getByLabel(day);
+        if (await checkBox.isChecked())
+        {
+          await checkBox.uncheck()
+        await expect (checkBox).not.toBeChecked()
+
+        }else{
+        await checkBox.check()
+        await expect (checkBox).toBeChecked()
+
+     }
+
+    }
+
+    /*
+    //**************need to be check 
+
+     //select checkboxes using indexes 1,3,6-> tue, thu and sun only these boxes should be checked
+      const indexes =[1,3,6]
+     
+
+     for(const indexes of allDays)
+     {
+        const checkBox = page.getByLabel(indexes);
+        await checkBox.check()
+        test.setTimeout(3000)
+        await expect (checkBox).toBeChecked()
+
+     }
+    
+    */
+
+     //select selectbox with label Fri
+
+    const FridayCheckbox = page.getByLabel('Fri')
+  await FridayCheckbox.setChecked(true)
+     await expect (FridayCheckbox).toBeChecked()
+   })
+
+   
+     //submit button validation
+    test ('Test case 5: submit button validation', async ({page})=>{
+
+     await page.goto('https://sdetqa.vercel.app/autoplay'); 
+ 
+    const submitButton = page.getByRole('button', {name:' Submit'}).first()
+     //visibility
+     await expect (submitButton).toBeVisible();
+
+     //click on submit button
+     await  (submitButton).click();
+
+     //verify submit button is enabled or clickable
+    await expect (submitButton).toBeEnabled();
+    
+    })
+
+
+   
