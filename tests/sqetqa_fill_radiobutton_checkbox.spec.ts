@@ -76,7 +76,7 @@ test ('Test case 3. Radio Button Validation', async ({page})=>{
  
  //test case 4. Check Boxes validation
 
-test.only ('Test case 4. Check Boxes validation', async ({page})=>{
+test ('Test case 4. Check Boxes validation', async ({page})=>{
 
      await page.goto('https://sdetqa.vercel.app/autoplay'); 
 
