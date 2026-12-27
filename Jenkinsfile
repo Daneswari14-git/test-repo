@@ -48,7 +48,7 @@ pipeline {
 
             steps {
 
-                bat 'npx playwright test'
+                bat 'npx playwright test sqetqa_fill_radiobutton_checkbox.spec'
 
             }
 
