@@ -90,6 +90,6 @@ test ('Test Case 4 - checkOut Page', async({page})=>{
       '534235'
    );
 
-
+console.log('this program for Page Object Model with OOps')
 
 })
