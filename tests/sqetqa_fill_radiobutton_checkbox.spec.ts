@@ -80,15 +80,15 @@ test.only ('Test case 4. Check Boxes validation', async ({page})=>{
 
      await page.goto('https://sdetqa.vercel.app/autoplay'); 
 
-     /*
-     //select Sunday 
+     
+     //i. select Sunday 
     const sundayCheckbox = page.getByLabel('Sun')
   await sundayCheckbox.setChecked(true)
      await expect (sundayCheckbox).toBeChecked() 
      
-   //  output:Sun checkbox is enabled*/
+   //  output:Sun checkbox is enabled
     
-     //select all checkboxes from Mon to Sun
+     //ii. select all checkboxes from Mon to Sun
 
      const allDays = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
 
@@ -104,7 +104,7 @@ test.only ('Test case 4. Check Boxes validation', async ({page})=>{
 
      //output: all checkboxes will get enabled
 
-     //uncheck Fri, Sat, Sun and Verify
+     //iii. uncheck Fri, Sat, Sun and Verify
 
 
       for(const i of ['Fri','Sat','Sun'])
@@ -116,7 +116,7 @@ test.only ('Test case 4. Check Boxes validation', async ({page})=>{
      }
       //output: Fri, sat, sun checkboxes will get unchecked
 
-     //toggle all check boxes means if checked ->unchecked, if unchecked-> checked
+     //iv. toggle all check boxes means if checked ->unchecked, if unchecked-> checked
       for(const day of allDays)
      {
         const checkBox = page.getByLabel(day);
@@ -134,35 +134,39 @@ test.only ('Test case 4. Check Boxes validation', async ({page})=>{
      // and mon, tue, wed, thr - unchecked
 
     }
-/*
+
     
     //**************need to be check 
 
-     //select checkboxes using indexes 1,3,6-> tue, thu and sun only these boxes should be checked
+     //v.  select checkboxes using indexes 1,3,6-> tue, thu and sun only these boxes should be checked
       
      const indexes =[1,3,6]
      
 
-     for(const indexes of allDays)
+     for(const i of indexes)
      {
-        const checkBox = page.getByLabel(indexes);
+        //const checkBox = page.getByLabel(indexes); //wrong declaration of locator
+        const checkBox=page.locator('input[type="checkbox"]').nth(i)
         await checkBox.check()
-        test.setTimeout(3000)
-        await expect (checkBox).Check()
+       // test.setTimeout(3000)
+        await expect (checkBox).toBeChecked();
 
      }
     
     
 
-     //select selectbox with label Fri
+     //vi. select selectbox with label Fri
 
-    const FridayCheckbox = page.getByLabel('Fri')
-  await FridayCheckbox.setChecked(true)
-     await expect (FridayCheckbox).toBeChecked()
+    const fridayCheckbox = page.getByLabel('Fri')
+  await fridayCheckbox.uncheck()
+     await expect (fridayCheckbox).not.toBeChecked()
+
+
+     
    })
 
    
-     //submit button validation
+     //test case - 5: submit button validation
     test ('Test case 5: submit button validation', async ({page})=>{
 
      await page.goto('https://sdetqa.vercel.app/autoplay'); 
@@ -171,14 +175,15 @@ test.only ('Test case 4. Check Boxes validation', async ({page})=>{
      //visibility
      await expect (submitButton).toBeVisible();
 
-     //click on submit button
+
+     //vii. click on submit button
      await  (submitButton).click();
 
      //verify submit button is enabled or clickable
     await expect (submitButton).toBeEnabled();
     
 
-    */
+    
     })
 
 
