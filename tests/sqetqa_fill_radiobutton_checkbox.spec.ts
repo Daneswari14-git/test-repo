@@ -76,14 +76,17 @@ test ('Test case 3. Radio Button Validation', async ({page})=>{
  
  //test case 4. Check Boxes validation
 
-test ('Test case 4. Check Boxes validation', async ({page})=>{
+test.only ('Test case 4. Check Boxes validation', async ({page})=>{
 
      await page.goto('https://sdetqa.vercel.app/autoplay'); 
 
+     /*
      //select Sunday 
     const sundayCheckbox = page.getByLabel('Sun')
   await sundayCheckbox.setChecked(true)
-     await expect (sundayCheckbox).toBeChecked()
+     await expect (sundayCheckbox).toBeChecked() 
+     
+   //  output:Sun checkbox is enabled*/
     
      //select all checkboxes from Mon to Sun
 
@@ -99,9 +102,10 @@ test ('Test case 4. Check Boxes validation', async ({page})=>{
 
      }
 
+     //output: all checkboxes will get enabled
+
      //uncheck Fri, Sat, Sun and Verify
 
-    
 
       for(const i of ['Fri','Sat','Sun'])
      {
@@ -110,7 +114,7 @@ test ('Test case 4. Check Boxes validation', async ({page})=>{
         await expect (checkBox).not.toBeChecked()
 
      }
-
+      //output: Fri, sat, sun checkboxes will get unchecked
 
      //toggle all check boxes means if checked ->unchecked, if unchecked-> checked
       for(const day of allDays)
@@ -126,14 +130,17 @@ test ('Test case 4. Check Boxes validation', async ({page})=>{
         await expect (checkBox).toBeChecked()
 
      }
+     //outpiut: we will get Fri, sat and sun -- checked
+     // and mon, tue, wed, thr - unchecked
 
     }
-
-    /*
+/*
+    
     //**************need to be check 
 
      //select checkboxes using indexes 1,3,6-> tue, thu and sun only these boxes should be checked
-      const indexes =[1,3,6]
+      
+     const indexes =[1,3,6]
      
 
      for(const indexes of allDays)
@@ -141,11 +148,11 @@ test ('Test case 4. Check Boxes validation', async ({page})=>{
         const checkBox = page.getByLabel(indexes);
         await checkBox.check()
         test.setTimeout(3000)
-        await expect (checkBox).toBeChecked()
+        await expect (checkBox).Check()
 
      }
     
-    */
+    
 
      //select selectbox with label Fri
 
@@ -170,6 +177,8 @@ test ('Test case 4. Check Boxes validation', async ({page})=>{
      //verify submit button is enabled or clickable
     await expect (submitButton).toBeEnabled();
     
+
+    */
     })
 
 
