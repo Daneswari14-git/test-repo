@@ -91,5 +91,6 @@ test ('Test Case 4 - checkOut Page', async({page})=>{
    );
 
 console.log('this program for Page Object Model with OOps')
+console.log('this program for Page Object Model with OOps')
 
 })
