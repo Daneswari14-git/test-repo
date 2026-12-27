@@ -54,7 +54,7 @@ test('Test Case 2 - Invalid UserName', async({page})=>{
 
 //***************************** */
 
-test.only ('Test Case 3 - Add the product to cart', async({page})=>{
+test ('Test Case 3 - Add the product to cart', async({page})=>{
 
    const loginPage = new LoginPage(page);
    const productsPage = new ProductsPage(page);
