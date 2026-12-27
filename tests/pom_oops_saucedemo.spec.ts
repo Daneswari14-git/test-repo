@@ -77,7 +77,7 @@ test ('Test Case 4 - checkOut Page', async({page})=>{
    await loginPage.navigate('https://www.saucedemo.com/')
     await loginPage.login('standard_user','secret_sauce');
    await productsPage.addBackpackToCart();
-   await expect (productsPage.cartBadge).toHaveText('1');
+   await expect (productsPage.cartBadge).toHaveText('2');
    
    await productsPage.openCart();
 

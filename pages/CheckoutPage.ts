@@ -17,9 +17,9 @@ export class CheckoutPage extends BasePage{
 
     }
    async enterCheckOutInformation(first:string, last:string, postal:string){
-       await this.firstName.fill('first');
-       await this.lastName.fill('last');
-       await this.postalCode.fill('postal');
+       await this.firstName.fill(first);
+       await this.lastName.fill(last);
+       await this.postalCode.fill(postal);
        await this.continueBtn.click();
        
    }
