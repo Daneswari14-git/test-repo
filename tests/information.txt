@@ -1,0 +1,24 @@
+
+1. Faker:
+
+steps to install fakers 
+New Terminnal enter npm install --save-dev @faker-js/faker
+
+we need to import faker to use the faker in our program
+
+syn:
+
+import {faker} from '@fakers-js/faker';
+import {fakerEN_IN} from '@fakers-js/faker'; //for indian names
+
+Note:
+faker v10 requires Node.js version should be 20 or above
+
+Faker Seed: reproduce the same data when a test fails
+ex: faker seed(anyinteger)
+faker seed(100)
+
+official website: fakerjs.dev
+
+***********
+

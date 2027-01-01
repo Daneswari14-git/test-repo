@@ -11,8 +11,12 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
-    "@faker-js/faker": "^10.6.0",
+    "@faker-js/faker": "^10.6.0",  
     "@playwright/test": "^1.66.1",
+    "@types/jest": "^30.0.0",
     "@types/node": "^26.6.12"
+  },
+  "dependencies": {
+    "jquery": "^4.1.0"
   }
 }

@@ -76,7 +76,7 @@ test ('Test case 3. Radio Button Validation', async ({page})=>{
  
  //test case 4. Check Boxes validation
 
-test ('Test case 4. Check Boxes validation', async ({page})=>{
+test.only ('Test case 4. Check Boxes validation', async ({page})=>{
 
      await page.goto('https://sdetqa.vercel.app/autoplay'); 
 
@@ -97,7 +97,8 @@ test ('Test case 4. Check Boxes validation', async ({page})=>{
      for(const day of allDays)
      {
         const checkBox = page.getByLabel(day);
-        await checkBox.check();
+        await checkBox.setChecked(true)
+      //   await checkBox.check();
         await expect (checkBox).toBeChecked()
 
      }
@@ -111,13 +112,13 @@ test ('Test case 4. Check Boxes validation', async ({page})=>{
      {
         const checkBox = page.getByLabel(i);
         await checkBox.uncheck();
-        await expect (checkBox).not.toBeChecked()
+        await expect (checkBox).not.toBeChecked();
 
      }
       //output: Fri, sat, sun checkboxes will get unchecked
 
      //iv. toggle all check boxes means if checked ->unchecked, if unchecked-> checked
-      for(const day of allDays)
+     for(const day of allDays)
      {
         const checkBox = page.getByLabel(day);
         if (await checkBox.isChecked())
@@ -129,18 +130,16 @@ test ('Test case 4. Check Boxes validation', async ({page})=>{
         await checkBox.check()
         await expect (checkBox).toBeChecked()
 
-     }
+     } 
      //outpiut: we will get Fri, sat and sun -- checked
-     // and mon, tue, wed, thr - unchecked
+     // and mon, tue, wed, thr - unchecked  
 
     }
 
     
-    //**************need to be check 
-
-     //v.  select checkboxes using indexes 1,3,6-> tue, thu and sun only these boxes should be checked
+      //v.  select checkboxes using indexes 1,3,6-> tue, thu and sun only these boxes should be checked
       
-     const indexes =[1,3,6]
+     const indexes =[1,3,6];
      
 
      for(const i of indexes)
@@ -148,7 +147,7 @@ test ('Test case 4. Check Boxes validation', async ({page})=>{
         //const checkBox = page.getByLabel(indexes); //wrong declaration of locator
         const checkBox=page.locator('input[type="checkbox"]').nth(i)
         await checkBox.check()
-       // test.setTimeout(3000)
+   
         await expect (checkBox).toBeChecked();
 
      }
@@ -180,11 +179,97 @@ test ('Test case 4. Check Boxes validation', async ({page})=>{
      await  (submitButton).click();
 
      //verify submit button is enabled or clickable
-    await expect (submitButton).toBeEnabled();
-    
+    await expect (submitButton).toBeEnabled(); 
+    })
+ 
+//test case - 6: few additional testcases
+    test ('Test case 6: leave all fields empty and click submit', async ({page})=>{
+ //leave all fields empty and click submit
+      await page.goto('https://sdetqa.vercel.app/autoplay'); 
+      
+      const fullName = await page.getByLabel('Full name').fill('');
+      const email = await page.getByLabel('Email').fill('');
+      const phone = await page.getByLabel('Phone').fill('');
+      const address = await page.getByLabel('Address').fill('');
+       const submitButton = page.getByRole('button', {name:' Submit'}).first()
+       const errorMessage = page.locator('#formErrors')
+       
+       await  (submitButton).click();
+       await expect (errorMessage).toBeVisible();
+       await expect (errorMessage).toContainText('Please fix the following:')
+
+    })
+   
+ //Invalid email validation -> error should be shown
+ test ('Test case 7: Invalid email validation', async ({page})=>{
+
+      await page.goto('https://sdetqa.vercel.app/autoplay'); 
+      
+      const fullName = await page.getByLabel('Full name').fill('Babu');
+      const email = await page.getByLabel('Email').fill('');
+      const phone = await page.getByLabel('Phone').fill('1234567892');
+      const address = await page.getByLabel('Address').fill('123 xyz lane \nNew Delhi \n India');
+       const maleRadioButton = page.getByRole('radio', {name: 'Male', exact: true});
+    const femaleRadioButton = page.getByRole('radio', {name: 'Female', exact: true});
+    await maleRadioButton.check()
+    const monCheckBox = page.getByRole('checkbox', {name: 'Mon', exact: true});
+    await monCheckBox.click();
+       const submitButton = page.getByRole('button', {name:' Submit'}).first()
+       const errorMessage = page.locator('#formErrors')
+       
+       await  (submitButton).click();
+       await expect (errorMessage).toBeVisible();
+       await expect (errorMessage).toContainText(/Email is required./)
+
+    })
+
+
+ //enter morethan 15 chars to fullname field and input should be restricted
+  test ('Test case 8: enter morethan 15 chars to fullname field', async ({page})=>{
+
+      await page.goto('https://sdetqa.vercel.app/autoplay'); 
+      
+      const fullName = await page.getByLabel('Full name').fill('BabuIsMyPointOfContact');
+      const email = await page.getByLabel('Email').fill('abc@mail.com');
+      const phone = await page.getByLabel('Phone').fill('1234567892');
+      const address = await page.getByLabel('Address').fill('123 xyz lane \nNew Delhi \n India');
+       const maleRadioButton = page.getByRole('radio', {name: 'Male', exact: true});
+    const femaleRadioButton = page.getByRole('radio', {name: 'Female', exact: true});
+    await maleRadioButton.check()
+    const monCheckBox = page.getByRole('checkbox', {name: 'Mon', exact: true});
+    await monCheckBox.click();
+       const submitButton = page.getByRole('button', {name:' Submit'}).first()
+       const errorMessage = page.locator('#formErrors')
+       
+       await  (submitButton).click();
+     
+
+    })
+
+ //enter alphabets in phone field
+ test ('Test case 9 - phpne field with aphabets', async ({page})=>{
+
+      await page.goto('https://sdetqa.vercel.app/autoplay'); 
+      
+      const fullName = await page.getByLabel('Full name').fill('BabuIs');
+      const email = await page.getByLabel('Email').fill('abc@mail.com');
+      const phone = await page.getByLabel('Phone').fill('123456avcd7892');
+      const address = await page.getByLabel('Address').fill('123 xyz lane \nNew Delhi \n India');
+       const maleRadioButton = page.getByRole('radio', {name: 'Male', exact: true});
+    const femaleRadioButton = page.getByRole('radio', {name: 'Female', exact: true});
+    await maleRadioButton.check()
+    const monCheckBox = page.getByRole('checkbox', {name: 'Mon', exact: true});
+    await monCheckBox.click();
+       const submitButton = page.getByRole('button', {name:' Submit'}).first()
+       const errorMessage = page.locator('#formErrors')
+       
+       await  (submitButton).click();
+     
+
+    })
 
     
-    })
+    
 
 
    
